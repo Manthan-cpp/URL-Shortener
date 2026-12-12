@@ -7,8 +7,8 @@ export const createShortUrlWithoutUser = async (url) => {
     await saveShortUrl(shorturl, url);
     return shorturl;
 };
-export const createShortUrlWithUser = async (url, userId) => {
-    const shorturl=generateNanoid(7);
+export const createShortUrlWithUser = async (url, userId, slug = null) => {
+    const shorturl= slug || generateNanoid(7);
     await saveShortUrl(shorturl, url, userId);
     return shorturl;
 };

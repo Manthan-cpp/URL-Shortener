@@ -4,10 +4,15 @@ import connectDB from "./src/config/mongo.config.js";
 import short_url from "./src/routes/short_url.route.js";
 import {redirectFromShortUrl} from "./src/contoller/short_url.controller.js";
 import {errorHandler} from "./src/utils/errorHandler.js";
+import cookieParser from "cookie-parser";
+import authRoutes from "./src/routes/auth.routes.js";
 
 dotenv.config();
 const app=express();
+
 app.use(express.json());
+app.use(cookieParser());
+app.use("/api/auth", authRoutes);
 
 app.use(express.urlencoded({extended:true}));
 app.use("/api/create",short_url);

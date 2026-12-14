@@ -9,7 +9,7 @@ export const createShortUrl=wrapAsync(async (req,res)=>{
     if(!url){
         throw new BadRequestError("URL is required");
     }
-    const shortUrl=await createShortUrlWithUser(url , null , slug);
+    const shortUrl=await createShortUrlWithUser(url , req.user?._id , slug);
     res.send(process.env.APP_URL + shortUrl);
 });
 export const redirectFromShortUrl=wrapAsync(async(req,res)=>{  

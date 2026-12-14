@@ -35,3 +35,7 @@ export const logout = wrapAsync(async (req, res) => {
     res.clearCookie("accessToken", cookieOptions);
     res.status(200).json({ success: true, message: "Logged out successfully" });
 });
+
+export const getCurrentUser = wrapAsync(async (req, res) => {
+    res.status(200).json({ success: true, user: req.user });
+});

@@ -6,6 +6,7 @@ import {redirectFromShortUrl} from "./src/contoller/short_url.controller.js";
 import {errorHandler} from "./src/utils/errorHandler.js";
 import cookieParser from "cookie-parser";
 import authRoutes from "./src/routes/auth.routes.js";
+import userRoutes from "./src/routes/user.routes.js";
 
 dotenv.config();
 const app=express();
@@ -13,7 +14,7 @@ const app=express();
 app.use(express.json());
 app.use(cookieParser());
 app.use("/api/auth", authRoutes);
-
+app.use("/api/user", userRoutes);
 app.use(express.urlencoded({extended:true}));
 app.use("/api/create",short_url);
 

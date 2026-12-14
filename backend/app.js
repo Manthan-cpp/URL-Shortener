@@ -7,9 +7,15 @@ import {errorHandler} from "./src/utils/errorHandler.js";
 import cookieParser from "cookie-parser";
 import authRoutes from "./src/routes/auth.routes.js";
 import userRoutes from "./src/routes/user.routes.js";
+import cors from "cors";
 
 dotenv.config();
 const app=express();
+
+app.use(cors({
+    origin: process.env.FRONTEND_URL,
+    credentials: true
+}));
 
 app.use(express.json());
 app.use(cookieParser());
